@@ -775,12 +775,12 @@ lights(V(-2.93,3.12,-2.95),V(-2.93,3.12,0),.25,14);lights(V(-2.93,3.12,0),V(-2.9
 {const pts=[];for(let i=0;i<=80;i++){const t=i/80*Math.PI*2;pts.push(V(Math.pow(Math.sin(t),3)*.18,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16*.18,0))}
  const h=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),120,.012,8,true),new T.MeshBasicMaterial({color:0xff6fb5,toneMapped:false}));
  const g=grp(h);g.position.set(-2.97,2.45,-.25);g.rotation.y=Math.PI/2;scene.add(g);const hl=new T.PointLight(0xff4f9a,.7,2,2);hl.position.set(-2.6,2.1,-.25);scene.add(hl)}
-// little hearts sprinkled above the polaroid wall (left wall)
+// little hearts sprinkled above the movie posters (left wall)
 function miniHeart(s,c,x,y,z,rz=0){
  const pts=[];for(let i=0;i<=60;i++){const t=i/60*Math.PI*2;pts.push(V(Math.pow(Math.sin(t),3)*s,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16*s,0))}
  const hh=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),90,.012,8,true),new T.MeshBasicMaterial({color:c,toneMapped:false}));
  const gg=grp(hh);gg.position.set(x,y,z);gg.rotation.y=Math.PI/2;gg.rotation.z=rz;scene.add(gg);return gg}
-[[.62,3.0,.13,.18],[1.0,3.06,.11,-.15],[1.38,2.98,.12,.16],[1.74,3.07,.1,-.12],[2.08,3.0,.12,.14],[2.38,3.05,.11,-.16]].forEach(([z,y,s,rz])=>miniHeart(s,0xff6fb5,-2.97,y,z,rz));
+[[2.5,2.45,.14,.2],[3.0,2.55,.12,-.16],[3.5,2.45,.14,.18],[4.0,2.53,.12,-.14],[4.5,2.47,.13,.16]].forEach(([z,y,s,rz])=>miniHeart(s,0xff6fb5,-2.97,y,z,rz));
 // wall clock (back wall, left)
 const hands={};
 {const g=new T.Group();g.position.set(-2.45,2.35,-2.985);
