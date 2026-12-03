@@ -667,12 +667,16 @@ function framed(src,w,style,x,y,z,ry,tilt){const g=new T.Group();const h=w*4/3;
   ps.forEach(([f,z,t])=>g.add(framed('photos/'+f+'.jpg',.25,'pol',-2.982,sag(z)-.28,z,L,t)))});
  clickable(g,'photos')}
 
-// movie posters on the back wall (staggered, slightly tilted for a curated look)
+// movie posters on the back wall behind the TV (staggered, slightly tilted)
+{const g=new T.Group();
+ g.add(framed('photos/poster1.jpg',.6,'pol',1.15,2.5,-2.98,0,.04));   // 唐伯虎点秋香
+ g.add(framed('photos/poster2.jpg',.52,'pol',1.8,2.1,-2.98,0,-.05));  // 逃学威龙
+ g.add(framed('photos/poster3.jpg',.46,'pol',2.45,2.6,-2.98,0,.03));  // 海边双人照
+ scene.add(g)}
+// two more posters on the headboard wall (left wall)
 {const g=new T.Group();const L=Math.PI/2;
- // 三张海报：错开高度、左右位置，微微倾斜，营造随性又用心的布置
- g.add(framed('photos/poster1.jpg',.62,'pol',1.05,2.28,-3.08,0,.04));   // 唐伯虎点秋香 —— 最高，稍右倾
- g.add(framed('photos/poster2.jpg',.54,'pol',1.72,1.86,-3.08,0,-.05));  // 逃学威龙 —— 中间偏低，稍左倾
- g.add(framed('photos/poster3.jpg',.48,'pol',2.38,2.42,-3.08,0,.03));   // 海边双人照 —— 右侧偏高，稍右倾
+ g.add(framed('photos/poster4.jpg',.5,'pol',-2.98,2.4,3.0,L,.04));    // 呼啸山庄
+ g.add(framed('photos/poster5.jpg',.5,'pol',-2.98,2.05,3.55,L,-.05)); // 小鬼当家
  scene.add(g)}
 
 // cha chaan teng table
