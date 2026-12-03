@@ -118,9 +118,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
 #wt{display:block;width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #d8b8c0;border-radius:6px;background:#fffaf5;color:#3a0d18;margin-bottom:12px;resize:none}#wt:focus{outline:2px solid #8a1230;outline-offset:1px}
 .pol img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .pol p{margin:7px 0 0;text-align:center;font-family:"Ma Shan Zheng",cursive;font-size:19px;color:#3a0d18}
-#c{filter:saturate(1.08) contrast(1.04)}
-#grade{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.5) 100%),linear-gradient(135deg,rgba(40,150,95,.1),transparent 48%,rgba(210,30,60,.08))}
-#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.09;mix-blend-mode:overlay;image-rendering:pixelated}
+#c{filter:contrast(1.2) saturate(1.35) brightness(.97)}
+#grade{position:fixed;inset:0;pointer-events:none;z-index:1;mix-blend-mode:soft-light;background:linear-gradient(160deg,rgba(0,200,140,.6),rgba(0,110,100,.35) 45%,rgba(255,150,40,.5))}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,12,8,.6) 100%),linear-gradient(0deg,rgba(255,170,60,.1),transparent 40%)}
+#grain{display:none}
 .lb{position:fixed;left:0;right:0;height:max(54px,7vh);background:#050103;z-index:1;pointer-events:none}
 #lbT{top:0}#lbB{bottom:0}
 #stamp{position:fixed;right:16px;top:calc(max(54px,7vh) + 8px);z-index:2;font-family:VT323,monospace;font-size:21px;letter-spacing:.06em;color:#ffa04a;text-shadow:0 0 6px #ff6a00;pointer-events:none}
@@ -130,7 +131,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
 <body>
 <canvas id="c"></canvas>
 <canvas id="grain" width="160" height="160"></canvas>
-<div id="grade"></div>
+<div id="grade"></div><div id="vig"></div>
 <div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
 <div id="stamp"></div>
 <div class="ui" id="cd">&nbsp;</div>
@@ -206,7 +207,7 @@ const QUOTES=[
  ["Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?",'想到明天是全新的一天，还没有犯下任何错误，不是很好吗？','L. M. Montgomery, Anne of Green Gables']
 ];
 // music: put files in music/ and list them here
-const TRACKS=[{title:'out of myself',artist:'乌贼丸',src:'music/outa.mp3'},{title:'trash music',artist:'乌贼丸',src:'music/trash.mp3'},{title:'Hongkong',artist:'乌贼丸',src:'music/hongkong.mp3'}];
+const TRACKS=[{title:'out of myself',artist:'Charli XCX',src:'music/outa.mp3'},{title:'trash music',artist:'Lana Del Rey',src:'music/trash.mp3'},{title:'Hongkong',artist:'The Weeknd',src:'music/hongkong.mp3'}];
 const picker=document.createElement('input');picker.type='file';picker.accept='audio/*';picker.style.display='none';document.body.appendChild(picker);let pickFor=0;
 const au=new Audio();au.preload='none';let ti=2;let autoplayDone=false;function tryAutoplay(){if(autoplayDone)return;autoplayDone=true;if(!TRACKS.length)return;if(!au.src)loadT(ti);au.play().then(()=>uiP()).catch(()=>{autoplayDone=false})}['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,tryAutoplay,{once:true,passive:true}));
 function loadT(i){if(!TRACKS.length)return;ti=(i+TRACKS.length)%TRACKS.length;if(TRACKS[ti].src)au.src=TRACKS[ti].src;else{au.removeAttribute('src');au.load()}}
@@ -337,7 +338,7 @@ function stamp(){const d=new Date(Date.now()+8*3600e3);$('#stamp').textContent=`
 stamp();setInterval(stamp,5000);
 {const gc=$('#grain'),gx=gc.getContext('2d'),id=gx.createImageData(160,160);
  const noise=()=>{const a=id.data;for(let i=0;i<a.length;i+=4){const v=Math.random()*255;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}gx.putImageData(id,0,0)};
- noise();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(noise,90)}
+ }
 
 function build(){
 const T=THREE;
