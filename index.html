@@ -206,9 +206,9 @@ const QUOTES=[
  ["Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?",'想到明天是全新的一天，还没有犯下任何错误，不是很好吗？','L. M. Montgomery, Anne of Green Gables']
 ];
 // music: put files in music/ and list them here
-const TRACKS=[{title:'outa',artist:'乌贼丸',src:'music/outa.mp3'},{title:'trash',artist:'乌贼丸',src:'music/trash.mp3'},{title:'Hongkong',artist:'乌贼丸',src:'music/hongkong.mp3'}];
+const TRACKS=[{title:'out of myself',artist:'乌贼丸',src:'music/outa.mp3'},{title:'trash music',artist:'乌贼丸',src:'music/trash.mp3'},{title:'Hongkong',artist:'乌贼丸',src:'music/hongkong.mp3'}];
 const picker=document.createElement('input');picker.type='file';picker.accept='audio/*';picker.style.display='none';document.body.appendChild(picker);let pickFor=0;
-const au=new Audio();au.preload='none';let ti=0;
+const au=new Audio();au.preload='none';let ti=2;let autoplayDone=false;function tryAutoplay(){if(autoplayDone)return;autoplayDone=true;if(!TRACKS.length)return;if(!au.src)loadT(ti);au.play().then(()=>uiP()).catch(()=>{autoplayDone=false})}['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,tryAutoplay,{once:true,passive:true}));
 function loadT(i){if(!TRACKS.length)return;ti=(i+TRACKS.length)%TRACKS.length;if(TRACKS[ti].src)au.src=TRACKS[ti].src;else{au.removeAttribute('src');au.load()}}
 picker.addEventListener('change',()=>{const f=picker.files&&picker.files[0];if(!f)return;TRACKS[pickFor].src=URL.createObjectURL(f);picker.value='';loadT(pickFor);au.play().catch(()=>{});uiP()});
 au.addEventListener('ended',()=>{loadT(ti+1);au.play().catch(()=>{});uiP()});
@@ -666,6 +666,14 @@ function framed(src,w,style,x,y,z,ry,tilt){const g=new T.Group();const h=w*4/3;
   const pts=[];for(let z=.35;z<=2.55;z+=.05)pts.push(new T.Vector3(-2.986,sag(z),z));g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),40,.004,6),CREAM));
   ps.forEach(([f,z,t])=>g.add(framed('photos/'+f+'.jpg',.25,'pol',-2.982,sag(z)-.28,z,L,t)))});
  clickable(g,'photos')}
+
+// movie posters on the back wall (staggered, slightly tilted for a curated look)
+{const g=new T.Group();const L=Math.PI/2;
+ // 三张海报：错开高度、左右位置，微微倾斜，营造随性又用心的布置
+ g.add(framed('photos/poster1.jpg',.62,'pol',1.05,2.28,-3.08,0,.04));   // 唐伯虎点秋香 —— 最高，稍右倾
+ g.add(framed('photos/poster2.jpg',.54,'pol',1.72,1.86,-3.08,0,-.05));  // 逃学威龙 —— 中间偏低，稍左倾
+ g.add(framed('photos/poster3.jpg',.48,'pol',2.38,2.42,-3.08,0,.03));   // 海边双人照 —— 右侧偏高，稍右倾
+ scene.add(g)}
 
 // cha chaan teng table
 {const g=new T.Group();g.position.set(-.45,0,-1.5);
